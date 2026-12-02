@@ -141,6 +141,38 @@ Result: PASS`,
     stack: "Prompt, Markdown, CC BY 4.0",
     proof: null,
   },
+  {
+    name: "site-link-audit",
+    audience: "For anyone who looks after a website",
+    tagline:
+      "Find every broken link on a department, association, or journal website, and get a report that says how to fix each one.",
+    body: "Ask Claude Code to check a site, or one section of it, and the skill visits every public page, tests every link, and writes a report a web manager can act on. Each broken link is listed with the page it sits on, what is wrong, and a suggested fix, grouped by cause. The grouping matters most. A site with fifty broken links usually has three or four causes, such as a retired section, a footer template repeated across many pages, or outside pages that have moved. Naming the cause is what gets them fixed. The crawler is polite by design. It follows the site's robots.txt, waits about a second between requests, and never logs in. Anything a server turns away is opened in a browser before it goes in the report. It grew out of audits I ran in November 2026 for university, association, and journal sites I work with. On one college site it found 56 broken links across 307 pages, and a single footer link accounted for 53 of the pages affected.",
+    features: [
+      "Tests every link on every page within the scope you set, at about one request per second",
+      "Catches pages that say “not found” while loading normally, email addresses entered as web links, and links that quietly land on a home page",
+      "Opens refused links in your browser before reporting them, and never logs in or passes a security check",
+      "Writes a Word report with a suggested fix for each broken link, a spreadsheet for large sites, and a covering email for you to send",
+    ],
+    repo: "https://github.com/olivercrocco/site-link-audit",
+    version: "1.0.0",
+    kind: "Claude Code skill",
+    stack: "Claude Code skill, Python, MIT",
+    proof: `site-link-audit, run on olivercrocco.com, 2 December 2026
+
+Pages visited: 34
+Link occurrences: 807
+Unique addresses: 109
+
+Verdicts (unique addresses / occurrences / pages affected):
+  broken           0        0      0
+  moved            0        0      0
+  refused          1       21     20   LinkedIn turns away robots,
+                                       so it goes to the browser check
+  ok             108
+
+21 DOI links were refused by their publishers and confirmed
+through the DOI registry instead.`,
+  },
 ];
 
 /** URL fragment for a tool's section on /tools. */
