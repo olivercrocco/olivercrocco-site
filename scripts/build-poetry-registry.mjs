@@ -35,9 +35,20 @@ const ANCHOR_UTC = Date.UTC(2026, 6, 6, 14, 0, 0); // 2026-07-06T14:00:00Z
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const WEEK1_OVERRIDE = "2026-07-03T14:00:00.000Z";
 
+// Gaps in the cadence. The Buffer queue ran dry after week 20 (9 Nov 2026), so
+// no post went out on 16, 23, or 30 Nov, and week 21 resumed on 7 Dec. Each
+// entry pushes `fromWeek` and every later week back by `weeks` Mondays.
+const PAUSES = [{ fromWeek: 21, weeks: 3 }];
+
 function goLive(week) {
   if (week === 1) return WEEK1_OVERRIDE;
-  return new Date(ANCHOR_UTC + (week - ANCHOR_WEEK) * WEEK_MS).toISOString();
+  const skipped = PAUSES.filter((p) => week >= p.fromWeek).reduce(
+    (n, p) => n + p.weeks,
+    0
+  );
+  return new Date(
+    ANCHOR_UTC + (week - ANCHOR_WEEK + skipped) * WEEK_MS
+  ).toISOString();
 }
 
 function cardsFor(week) {
@@ -67,7 +78,10 @@ function parseCaption(text) {
   if (!titleMatch) throw new Error("no title in credit line");
   const title = titleMatch[1];
 
-  const datesMatch = firstPara.match(/\(([^)]*\bto\b[^)]*)\)/);
+  // Life dates are usually "1770 to 1850"; for an ancient poet with no span
+  // (Hesiod, "c. 700 BCE") fall back to the first parenthetical in the caption.
+  const datesMatch =
+    firstPara.match(/\(([^)]*\bto\b[^)]*)\)/) || firstPara.match(/^[^(]*\(([^)]+)\)/);
   if (!datesMatch) throw new Error("no poet dates in first paragraph");
   const dates = datesMatch[1].trim();
 
