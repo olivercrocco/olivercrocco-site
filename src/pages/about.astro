@@ -39,7 +39,9 @@ const editorialRoles = [
   { role: "Board of Directors", venue: "Academy of Human Resource Development", current: false, dates: "2021–2024" },
 ];
 
-const regionalWork: { role: string; venue: string; dates?: string; url?: string }[] = [
+// "Global work" on this page, Southeast Asia first. Every entry is on the
+// Dropbox CV or in the November 2026 award brief built from it.
+const globalWork: { role: string; venue: string; dates?: string; url?: string }[] = [
   {
     role: "Plenary Speaker and Lead Facilitator, Future Leaders of ASEAN",
     venue: "Ministry of Foreign Affairs and Cooperation, Timor-Leste",
@@ -57,10 +59,17 @@ const regionalWork: { role: string; venue: string; dates?: string; url?: string 
     url: "https://v-dem.net/",
   },
   {
-    role: "Article",
-    venue: "The HR development ecosystem in Southeast Asia, HRM Asia",
-    dates: "2021",
-    url: "https://hrmasia.com/the-hr-development-ecosystem-in-southeast-asia/",
+    role: "Co-Principal Investigator and Administrative Director, Mandela Washington Fellowship Leadership Institute",
+    venue: "U.S. Department of State, hosted at LSU, in 2025; Leadership Manager in 2024",
+  },
+  {
+    role: "Program Director, Study Abroad",
+    venue: "Global Leadership in Thailand, four runs since 2019, and Indigenous Leadership in Fiji, founded in 2025",
+  },
+  {
+    role: "Faculty Leader, Loeb Passport to Leadership Program",
+    venue: "Morocco, with LSU's Office of Global Engagement",
+    dates: "launching 2027",
   },
   { role: "Language", venue: "Thai (intermediate)" },
 ];
@@ -148,22 +157,22 @@ import CountriesMap from "../components/CountriesMap.astro";
     </div>
   </section>
 
-  {/* SOUTHEAST ASIA */}
+  {/* GLOBAL WORK */}
   <section class="border-b border-[var(--color-border)]">
     <div class="wrap py-20">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
         <div class="md:col-span-4">
-          <p class="eyebrow mb-4">Southeast Asia</p>
+          <p class="eyebrow mb-4">Southeast Asia and beyond</p>
           <h2 class="font-display text-3xl font-semibold tracking-tight mb-4 leading-tight">
-            Work in the region
+            Global work
           </h2>
           <p class="text-[var(--color-text-muted)] text-[0.9375rem] leading-relaxed">
-            Teaching, facilitation, and expert roles alongside the research.
+            Teaching, programs, and expert roles across Southeast Asia and beyond, alongside the research.
           </p>
         </div>
         <div class="md:col-span-8">
           <ul class="divide-y divide-[var(--color-border)]">
-            {regionalWork.map((item) => (
+            {globalWork.map((item) => (
               <li class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2">
                 <div class="md:col-span-5">
                   <p class="font-display text-lg text-[var(--color-text)] font-medium leading-snug">
@@ -179,10 +188,10 @@ import CountriesMap from "../components/CountriesMap.astro";
               </li>
             ))}
           </ul>
-          <div class="mt-12">
-            <CountriesMap />
-          </div>
         </div>
+      </div>
+      <div class="mt-14">
+        <CountriesMap />
       </div>
     </div>
   </section>
