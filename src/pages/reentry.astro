@@ -88,6 +88,26 @@ const tools = [
   },
 ];
 
+// The chooser in the header: each need points to the tool that covers it.
+// Wording stays in the plain language of the tools themselves.
+const needs = [
+  { label: "making a resume", tool: "Resume Builder" },
+  { label: "writing a cover letter", tool: "Resume Builder" },
+  { label: "getting ready for a job interview", tool: "Interview Practice" },
+  { label: "answering questions about my conviction", tool: "Interview Practice" },
+  { label: "knowing what a job will really pay", tool: "First Paycheck" },
+  { label: "planning my money after my first paycheck", tool: "First Paycheck" },
+  { label: "reading my paystub", tool: "First Paycheck" },
+  { label: "writing to a landlord about my record", tool: "Letters of Explanation" },
+  { label: "writing to an employer after a background check", tool: "Letters of Explanation" },
+  { label: "writing to a licensing board", tool: "Letters of Explanation" },
+  { label: "asking someone for a reference", tool: "Letters of Explanation" },
+  { label: "keeping track of check-ins, classes, and court dates", tool: "Appointments" },
+  { label: "keeping track of the jobs I applied for", tool: "Job Search Log" },
+  { label: "showing my parole officer my job search", tool: "Job Search Log" },
+];
+const toolByName = Object.fromEntries(tools.map((t) => [t.name, t]));
+
 const goodToKnow = [
   { title: "Free", body: "No cost, no sign-up, and no account." },
   { title: "Private", body: "What you type stays on your device. Nothing is sent anywhere or saved unless you choose to save it." },
@@ -110,13 +130,40 @@ const goodToKnow = [
         Plain-language tools for formerly incarcerated individuals and the programs that
         support them. Use the first three in order, or start with the one you need.
       </p>
-      <p class="mt-6">
+
+      <form id="rc-form" class="rc mt-12" action="#tools">
+        <p class="rc-sentence font-display">
+          <label for="rc-need">I need help with</label>
+          <span class="rc-pill">
+            <select id="rc-need" name="need">
+              <option value="" selected disabled>choose one</option>
+              {needs.map((n, i) => (
+                <option value={String(i)} data-tool={n.tool}>{n.label}</option>
+              ))}
+            </select>
+          </span>
+        </p>
+        <div id="rc-result" class="rc-result" aria-live="polite" hidden>
+          {tools.map((t) => (
+            <div class="rc-card" data-tool={t.name} hidden>
+              <p class="rc-name font-display">{t.name}</p>
+              <p class="rc-lede">{t.lede}</p>
+              <a href={t.href} class="btn btn-primary">{t.action}</a>
+            </div>
+          ))}
+        </div>
+      </form>
+
+      <p class="mt-10">
+        <a href="#tools" class="underline text-[var(--color-text)]">See all six tools</a>
+        <span class="text-[var(--color-text-muted)] mx-2" aria-hidden="true">|</span>
         <a href="/notes/coming-home-to-work/" class="underline text-[var(--color-text)]">Why I built these</a>
       </p>
     </div>
   </section>
 
-  {/* THE THREE TOOLS */}
+  {/* THE TOOLS */}
+  <div id="tools"></div>
   {tools.map((tool, i) => (
     <section
       class:list={[
@@ -231,3 +278,90 @@ const goodToKnow = [
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const select = document.getElementById("rc-need") as HTMLSelectElement | null;
+  const result = document.getElementById("rc-result");
+  if (select && result) {
+    const show = () => {
+      const opt = select.selectedOptions[0];
+      const name = opt?.dataset.tool;
+      if (!name) return;
+      result.hidden = false;
+      result.querySelectorAll<HTMLElement>(".rc-card").forEach((card) => {
+        card.hidden = card.dataset.tool !== name;
+      });
+    };
+    // Size the pill to the chosen words, the way a sentence would read,
+    // rather than to the longest choice in the list.
+    const fit = () => {
+      const probe = document.createElement("span");
+      const cs = getComputedStyle(select);
+      probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};font-style:${cs.fontStyle}`;
+      probe.textContent = select.selectedOptions[0]?.textContent ?? "";
+      document.body.appendChild(probe);
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) * 2;
+      select.style.width = `${Math.ceil(probe.getBoundingClientRect().width + pad + 2)}px`;
+      probe.remove();
+    };
+    select.addEventListener("change", () => { fit(); show(); });
+    window.addEventListener("resize", fit);
+    document.fonts?.ready.then(fit);
+    fit();
+    show(); // a choice kept by the browser on Back
+  }
+</script>
+
+<style>
+  .rc-sentence {
+    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+    line-height: 1.35;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .rc-pill {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .rc-pill select {
+    appearance: none;
+    -webkit-appearance: none;
+    font: inherit;
+    font-style: italic;
+    color: var(--color-text);
+    background: var(--color-paper-deep);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    padding: 0.2em 2.1em 0.25em 0.8em;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .rc-pill::after {
+    content: "";
+    position: absolute;
+    right: 0.85em;
+    top: 50%;
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .rc-pill select:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 3px;
+  }
+  .rc-result { margin-top: 1.75rem; max-width: 40rem; }
+  .rc-card {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.25rem;
+  }
+  .rc-name { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.4rem; }
+  .rc-lede { color: var(--color-text-muted); font-size: 1.125rem; line-height: 1.55; margin: 0 0 1.25rem; }
+</style>
