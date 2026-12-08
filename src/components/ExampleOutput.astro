@@ -1,0 +1,60 @@
+---
+// A small window that slowly scrolls through a tall screenshot of a tool's real
+// output, so a visitor sees what they will get before they use the tool.
+// Pure CSS: no script, so nothing for the CSP to allow. The scroll pauses on
+// hover and is switched off for visitors who ask for reduced motion.
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;   // intrinsic size of the image, to reserve space
+  height: number;
+  seconds?: number; // length of one full cycle
+}
+const { src, alt, caption, width, height, seconds = 14 } = Astro.props;
+---
+
+<figure class="xout">
+  <div class="xout__frame">
+    <img src={src} alt={alt} width={width} height={height} decoding="async" style={`animation-duration:${seconds}s`} />
+  </div>
+  <figcaption class="xout__cap">{caption}</figcaption>
+</figure>
+
+<style>
+  .xout { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .xout__frame {
+    --frame-h: 20rem;
+    height: var(--frame-h);
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    background: var(--color-paper);
+  }
+  .xout__frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: xout-scroll 14s linear infinite;
+  }
+  .xout__frame:hover img { animation-play-state: paused; }
+  .xout__cap { margin: 0; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.45; }
+
+  @keyframes xout-scroll {
+    0%   { transform: translateY(0); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    8%   { transform: translateY(0); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    30%  { transform: translateY(calc((var(--frame-h) - 100%) * .34)); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    54%  { transform: translateY(calc((var(--frame-h) - 100%) * .67)); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    80%  { transform: translateY(calc(var(--frame-h) - 100%)); animation-timing-function: cubic-bezier(.5, 0, .5, 1); }
+    100% { transform: translateY(0); }
+  }
+
+  @media (max-width: 1023px) {
+    .xout { max-width: 30rem; }
+    .xout__frame { --frame-h: 16rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .xout__frame { overflow-y: auto; }
+    .xout__frame img { animation: none; }
+  }
+</style>
