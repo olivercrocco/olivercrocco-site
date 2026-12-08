@@ -64,6 +64,7 @@ const regionalWork: { role: string; venue: string; dates?: string; url?: string 
   },
   { role: "Language", venue: "Thai (intermediate)" },
 ];
+import CountriesMap from "../components/CountriesMap.astro";
 ---
 
 <BaseLayout
@@ -178,6 +179,9 @@ const regionalWork: { role: string; venue: string; dates?: string; url?: string 
               </li>
             ))}
           </ul>
+          <div class="mt-12">
+            <CountriesMap />
+          </div>
         </div>
       </div>
     </div>
