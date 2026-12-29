@@ -21,6 +21,13 @@ export const selected: Record<string, SelectedPub[]> = {
   "Building Human Capability in Southeast Asia": [
     {
       citation:
+        "Crocco, O. S., & Aroonsri, P. (2026). Advancing national HRD scholarship through multilevel evidence: National context and firm-level training investment in Southeast Asia.",
+      venue: "Human Resource Development Quarterly, online first",
+      url: "https://onlinelibrary.wiley.com/doi/10.1002/hrdq.70040",
+      note: "A multilevel study of 7,675 firms in nine ASEAN countries. About 15 percent of the variation in formal training lies between countries, and what predicts training within a country differs from one to the next.",
+    },
+    {
+      citation:
         "Crocco, O. S., & Tkachenko, O. (2022). Regional human resource development: The case of Southeast Asia and ASEAN.",
       venue: "Human Resource Development International, 25(1), 40–58",
       url: "https://doi.org/10.1080/13678868.2020.1858261",
@@ -51,13 +58,6 @@ export const selected: Record<string, SelectedPub[]> = {
       url: "https://doi.org/10.1177/19394225261464253",
       award: "EJTD Best International Paper (UFHRD), conference version",
       note: "Six community-based leaders in rural Myanmar describe how they keep adult training going after the 2021 coup, drawing on relationships, community legitimacy, and perseverance.",
-    },
-    {
-      citation:
-        "Crocco, O. S., & Aroonsri, P. (2026). Advancing national HRD scholarship through multilevel evidence: National context and firm-level training investment in Southeast Asia.",
-      venue: "Human Resource Development Quarterly, online first",
-      url: "https://onlinelibrary.wiley.com/doi/10.1002/hrdq.70040",
-      note: "A multilevel study of 7,675 firms in nine ASEAN countries. About 15 percent of the variation in formal training lies between countries, and what predicts training within a country differs from one to the next.",
     },
     {
       citation:
