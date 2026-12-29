@@ -54,6 +54,13 @@ export const selected: Record<string, SelectedPub[]> = {
     },
     {
       citation:
+        "Crocco, O. S., & Aroonsri, P. (2026). Advancing national HRD scholarship through multilevel evidence: National context and firm-level training investment in Southeast Asia.",
+      venue: "Human Resource Development Quarterly, online first",
+      url: "https://onlinelibrary.wiley.com/doi/10.1002/hrdq.70040",
+      note: "A multilevel study of 7,675 firms in nine ASEAN countries. About 15 percent of the variation in formal training lies between countries, and what predicts training within a country differs from one to the next.",
+    },
+    {
+      citation:
         "Crocco, O. S., & Cseh, M. (2021). Learning, development, and change in a community-based enterprise in Myanmar.",
       venue: "European Journal of Training and Development, 45(4/5), 436–448",
       url: "https://doi.org/10.1108/EJTD-12-2019-0198",
